@@ -1,0 +1,21 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Use Functional Simulation to prove that f1 = f2 --
+
+entity gate_4_bits is
+    port(x1, x2, x3, x4 : in bit;
+    f1, f2: out bit);
+end gate_4_bits;
+
+architecture ex249 of gate_4_bits is 
+begin
+    f1 <=   (x1 or x2 or (not x4)) and 
+            ((not x2) or x3 or (not x4)) and 
+            ((not x1) or x3 or (not x4)) and 
+            ((not x1) or (not x3) or (not x4));
+            
+    f2 <=   (x2 or (not x4)) and 
+            (x3 or (not x4)) and 
+            ((not x1) or (not x4));
+end ex249;

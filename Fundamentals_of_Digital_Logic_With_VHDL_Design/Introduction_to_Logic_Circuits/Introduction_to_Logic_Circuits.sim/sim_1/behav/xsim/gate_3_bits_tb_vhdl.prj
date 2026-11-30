@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../Introduction_to_Logic_Circuits.srcs/sources_1/new/2.50" \
+"../../../../Introduction_to_Logic_Circuits.srcs/sim_1/new/gate_3_bits_tb.vhd" \
+
+# Do not sort compile order
+nosort
