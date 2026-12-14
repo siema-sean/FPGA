@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd" \
+"../../../../GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd" \
+
+# Do not sort compile order
+nosort

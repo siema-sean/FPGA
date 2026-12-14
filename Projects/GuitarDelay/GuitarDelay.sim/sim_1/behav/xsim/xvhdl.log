@@ -1,2 +1,4 @@
-INFO: [VRFC 10-163] Analyzing VHDL file "F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/delay_control_tb.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'delay_control_tb'
+INFO: [VRFC 10-163] Analyzing VHDL file "F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'debounce_buttons'
+INFO: [VRFC 10-163] Analyzing VHDL file "F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'debounce_buttons_tb'

@@ -1,7 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../GuitarDelay.srcs/sources_1/new/delay_control.vhd" \
-"../../../../GuitarDelay.srcs/sim_1/new/delay_control_tb.vhd" \
-
-# Do not sort compile order
-nosort
