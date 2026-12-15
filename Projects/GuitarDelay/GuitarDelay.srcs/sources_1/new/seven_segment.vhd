@@ -1,0 +1,133 @@
+----------------------------------------------------------------------------------
+-- Company: 
+-- Engineer: 
+-- 
+-- Create Date: 15.12.2026 15:21:11
+-- Design Name: 
+-- Module Name: seven_segment - Behavioral
+-- Project Name: 
+-- Target Devices: 
+-- Tool Versions: 
+-- Description: 
+-- 
+-- Dependencies: 
+-- 
+-- Revision:
+-- Revision 0.01 - File Created
+-- Additional Comments:
+-- 
+----------------------------------------------------------------------------------
+
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx leaf cells in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity seven_segment is
+    Port (
+    clk : in std_logic;
+    digit_1 : in std_logic_vector(3 downto 0);
+    digit_2 : in std_logic_vector(3 downto 0);
+    digit_3 : in std_logic_vector(3 downto 0);
+    
+    digit_ca : out std_logic_vector(7 downto 0);
+    digit_an : out std_logic_vector(7 downto 0)
+    );
+end seven_segment;
+
+architecture Behavioral of seven_segment is
+
+procedure binary_to_seven_segment(
+    binary : in std_logic_vector(3 downto 0);
+    signal segments : out std_logic_vector(7 downto 0)
+) is 
+begin 
+case binary is 
+    when "0000" => segments <= "10000001"; -- 0     
+    when "0001" => segments <= "11001111"; -- 1 
+    when "0010" => segments <= "10010010"; -- 2 
+    when "0011" => segments <= "10000110"; -- 3 
+    when "0100" => segments <= "11001100"; -- 4 
+    when "0101" => segments <= "10100100"; -- 5 
+    when "0110" => segments <= "10100000"; -- 6 
+    when "0111" => segments <= "10001111"; -- 7 
+    when "1000" => segments <= "10000000"; -- 8     
+    when "1001" => segments <= "10000100"; -- 9 
+    when others => segments <= "11111111";
+    end case;
+end procedure;
+
+signal clk_count : unsigned(16 downto 0) := (others => '0');
+signal clk_enable_1kHz : std_logic := '0';
+
+signal sel : unsigned(2 downto 0) := "000";
+
+begin
+-- devide the clock --
+process(clk)
+begin
+    if rising_edge(clk) then 
+        clk_enable_1kHz <= '0';
+        if clk_count = 99999 then 
+            clk_count <= (others => '0');
+            clk_enable_1kHz <= '1';
+        else
+            clk_count <= clk_count + 1;
+        end if;
+    end if;
+end process;
+
+-- Mux the display --
+process(clk)
+begin
+    if rising_edge(clk) then 
+        if clk_enable_1kHz = '1' then
+            if sel = 5 then 
+                sel <= "000";
+            else 
+                sel <= sel + 1;
+            end if;
+        end if;
+    end if;
+end process;
+
+-- Display the digits --
+process(sel, digit_1, digit_2, digit_3)
+begin
+    case sel is
+    -- name of the effect: delay = 'dLy' --
+    when "000" =>
+        digit_an <= "01111111";
+        digit_ca <= "11000010"; -- d
+    when "001" =>
+        digit_an <= "10111111";
+        digit_ca <= "11110001"; -- L
+    when "010" =>
+        digit_an <= "11011111";
+        digit_ca <= "11000100"; -- y
+    -- display digits --
+    when "011" =>
+        digit_an <= "11110111";
+        binary_to_seven_segment(digit_1, digit_ca);
+        digit_ca(7) <= '0'; -- decimal point
+    when "100" =>
+        digit_an <= "11111011";
+        binary_to_seven_segment(digit_2, digit_ca);
+    when "101" =>
+        digit_an <= "11111101";
+        binary_to_seven_segment(digit_3, digit_ca);
+    when others => 
+        digit_an <= "11111111";
+        digit_ca <= "11111111";
+    end case;
+end process;
+
+end Behavioral;
