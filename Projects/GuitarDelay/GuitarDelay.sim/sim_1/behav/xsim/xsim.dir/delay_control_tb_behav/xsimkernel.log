@@ -1,0 +1,4 @@
+Running: xsim.dir/delay_control_tb_behav/xsimk.exe -simmode gui -wdb delay_control_tb_behav.wdb -simrunnum 0 -socket 63051
+Design successfully loaded
+Design Loading Memory Usage: 16252 KB (Peak: 16252 KB)
+Design Loading CPU Usage: 93 ms

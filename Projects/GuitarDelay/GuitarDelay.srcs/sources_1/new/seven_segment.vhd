@@ -109,10 +109,10 @@ begin
         digit_ca <= "10100001"; -- d
     when "001" =>
         digit_an <= "10111111";
-        digit_ca <= "11100011"; -- L
+        digit_ca <= "11000111"; -- L
     when "010" =>
         digit_an <= "11011111";
-        digit_ca <= "10111011"; -- y
+        digit_ca <= "10010001"; -- y
     -- display digits --
     when "011" =>
         digit_an <= "11110111";

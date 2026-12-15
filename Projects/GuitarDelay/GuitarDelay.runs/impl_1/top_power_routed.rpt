@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
-| Date             : Tue Dec 15 20:12:04 2026
+| Date             : Tue Dec 15 21:13:07 2026
 | Host             : GGPC running 64-bit major release  (build 9200)
 | Command          : report_power -file top_power_routed.rpt -pb top_power_summary_routed.pb -rpx top_power_routed.rpx
 | Design           : top
@@ -52,14 +52,14 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |    <0.001 |        3 |       --- |             --- |
-| Slice Logic    |    <0.001 |      215 |       --- |             --- |
-|   LUT as Logic |    <0.001 |       60 |     63400 |            0.09 |
+| Clocks         |     0.001 |        3 |       --- |             --- |
+| Slice Logic    |    <0.001 |      222 |       --- |             --- |
+|   LUT as Logic |    <0.001 |       63 |     63400 |            0.10 |
 |   CARRY4       |    <0.001 |       25 |     15850 |            0.16 |
-|   Register     |    <0.001 |       87 |    126800 |            0.07 |
+|   Register     |    <0.001 |       91 |    126800 |            0.07 |
 |   F7/F8 Muxes  |    <0.001 |        3 |     63400 |           <0.01 |
 |   Others       |     0.000 |       11 |       --- |             --- |
-| Signals        |    <0.001 |      148 |       --- |             --- |
+| Signals        |    <0.001 |      153 |       --- |             --- |
 | I/O            |     0.009 |       23 |       210 |           10.95 |
 | Static Power   |     0.097 |          |           |                 |
 | Total          |     0.107 |          |           |                 |

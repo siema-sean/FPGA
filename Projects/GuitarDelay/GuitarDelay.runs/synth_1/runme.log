@@ -9,8 +9,8 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Tue Dec 15 20:03:51 2026
-# Process ID         : 15384
+# Start of session at: Tue Dec 15 21:07:56 2026
+# Process ID         : 21956
 # Current directory  : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1
 # Command line       : vivado.exe -log top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
 # Log file           : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/top.vds
@@ -25,19 +25,19 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # Host memory        : 34307 MB
 # Swap memory        : 12346 MB
 # Total Virtual      : 46653 MB
-# Available Virtual  : 26350 MB
+# Available Virtual  : 23493 MB
 #-----------------------------------------------------------
 
 ****** Vivado v2026.1 (64-bit)
   **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Tue Dec 15 20:03:51 2026
+  **** Start of session at: Tue Dec 15 21:07:56 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source top.tcl -notrace
-create_project: Time (s): cpu = 00:00:16 ; elapsed = 00:00:12 . Memory (MB): peak = 593.641 ; gain = 268.312
+create_project: Time (s): cpu = 00:00:23 ; elapsed = 00:00:15 . Memory (MB): peak = 592.211 ; gain = 267.230
 Command: synth_design -top top -part xc7a100tcsg324-1
 Starting synth_design
 Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
@@ -46,9 +46,9 @@ INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Designutils 20-5008] Incremental synthesis strategy default
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 17404
+INFO: [Synth 8-7075] Helper process launched with PID 5324
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1372.930 ; gain = 578.344
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1369.184 ; gain = 576.266
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'top' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd:40]
 INFO: [Synth 8-638] synthesizing module 'debounce_buttons' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd:39]
@@ -59,18 +59,18 @@ INFO: [Synth 8-638] synthesizing module 'seven_segment' [F:/FPGA/FPGA/Projects/G
 INFO: [Synth 8-256] done synthesizing module 'seven_segment' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/seven_segment.vhd:46]
 INFO: [Synth 8-256] done synthesizing module 'top' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd:40]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1491.715 ; gain = 697.129
+Finished RTL Elaboration : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.211 ; gain = 696.293
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1491.715 ; gain = 697.129
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.211 ; gain = 696.293
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1491.715 ; gain = 697.129
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1489.211 ; gain = 696.293
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1491.715 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1489.211 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -210,29 +210,29 @@ INFO: [Project 1-236] Implementation specific constraints were found while readi
 Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1549.629 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1551.539 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1550.980 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1553.500 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:23 ; elapsed = 00:01:15 . Memory (MB): peak = 1550.980 ; gain = 756.395
+Finished Constraint Validation : Time (s): cpu = 00:00:29 ; elapsed = 00:01:18 . Memory (MB): peak = 1553.500 ; gain = 760.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:23 ; elapsed = 00:01:15 . Memory (MB): peak = 1550.980 ; gain = 756.395
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:29 ; elapsed = 00:01:18 . Memory (MB): peak = 1553.500 ; gain = 760.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:01:16 . Memory (MB): peak = 1550.980 ; gain = 756.395
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:01:18 . Memory (MB): peak = 1553.500 ; gain = 760.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:01:16 . Memory (MB): peak = 1550.980 ; gain = 756.395
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:29 ; elapsed = 00:01:19 . Memory (MB): peak = 1553.500 ; gain = 760.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -246,7 +246,7 @@ Detailed RTL Component Info :
 	               17 Bit    Registers := 1     
 	                4 Bit    Registers := 5     
 	                3 Bit    Registers := 1     
-	                1 Bit    Registers := 4     
+	                1 Bit    Registers := 8     
 +---Muxes : 
 	   7 Input    8 Bit        Muxes := 1     
 	   2 Input    4 Bit        Muxes := 18    
@@ -272,25 +272,25 @@ Start Cross Boundary and Area Optimization
 WARNING: [Synth 8-3917] design top has port SSEG_AN[4] driven by constant 1
 WARNING: [Synth 8-3917] design top has port SSEG_AN[0] driven by constant 1
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:01:20 . Memory (MB): peak = 1572.980 ; gain = 778.395
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:01:24 . Memory (MB): peak = 1572.492 ; gain = 779.574
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:35 ; elapsed = 00:01:27 . Memory (MB): peak = 1717.844 ; gain = 923.258
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:43 ; elapsed = 00:01:32 . Memory (MB): peak = 1720.832 ; gain = 927.914
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:36 ; elapsed = 00:01:28 . Memory (MB): peak = 1750.359 ; gain = 955.773
+Finished Timing Optimization : Time (s): cpu = 00:00:43 ; elapsed = 00:01:32 . Memory (MB): peak = 1730.586 ; gain = 937.668
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:36 ; elapsed = 00:01:28 . Memory (MB): peak = 1750.359 ; gain = 955.773
+Finished Technology Mapping : Time (s): cpu = 00:00:43 ; elapsed = 00:01:32 . Memory (MB): peak = 1740.652 ; gain = 947.734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -308,37 +308,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished IO Insertion : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -356,40 +356,40 @@ Report Cell Usage:
 +------+-------+------+
 |1     |BUFG   |     1|
 |2     |CARRY4 |    25|
-|3     |LUT1   |     9|
-|4     |LUT2   |    35|
+|3     |LUT1   |    10|
+|4     |LUT2   |    37|
 |5     |LUT3   |    12|
 |6     |LUT4   |     4|
 |7     |LUT5   |    12|
 |8     |LUT6   |    17|
 |9     |MUXF7  |     3|
-|10    |FDRE   |    87|
+|10    |FDRE   |    91|
 |11    |IBUF   |     7|
 |12    |OBUF   |    16|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:27 ; elapsed = 00:00:41 . Memory (MB): peak = 2004.930 ; gain = 1151.078
-Synthesis Optimization Complete : Time (s): cpu = 00:00:42 ; elapsed = 00:01:35 . Memory (MB): peak = 2004.930 ; gain = 1210.344
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:31 ; elapsed = 00:00:47 . Memory (MB): peak = 2005.055 ; gain = 1147.848
+Synthesis Optimization Complete : Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2005.055 ; gain = 1212.137
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2010.020 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2014.199 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 28 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2012.906 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2017.910 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 44207db9
+Synth Design complete | Checksum: e301b8aa
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
 24 Infos, 45 Warnings, 43 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:49 ; elapsed = 00:01:46 . Memory (MB): peak = 2012.926 ; gain = 1419.285
+synth_design: Time (s): cpu = 00:00:56 ; elapsed = 00:01:48 . Memory (MB): peak = 2017.910 ; gain = 1425.699
 INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2012.926 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2017.910 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/top.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file top_utilization_synth.rpt -pb top_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Dec 15 20:06:02 2026...
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 15 21:10:06 2026...

@@ -107,6 +107,7 @@ set rc [catch {
   create_msg_db write_bitstream.pb
   set_param general.usePosixSpawnForFork 1
   set_param chipscope.maxJobs 1
+  set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 3  }
   open_checkpoint top_routed.dcp
   set_property webtalk.parent_dir F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.cache/wt [current_project]
