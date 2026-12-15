@@ -1,7 +1,7 @@
 Vivado Simulator v2026.1
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: F:/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot debounce_buttons_tb_behav xil_defaultlib.debounce_buttons_tb -log elaborate.log 
+Running: F:/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot delay_control_tb_behav xil_defaultlib.delay_control_tb -log elaborate.log 
 INFO: [XSIM 43-3493] Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
@@ -12,6 +12,6 @@ Compiling package std.standard
 Compiling package std.textio
 Compiling package ieee.std_logic_1164
 Compiling package ieee.numeric_std
-Compiling architecture behavioral of entity xil_defaultlib.debounce_buttons [\debounce_buttons(debounce_limit...]
-Compiling architecture behavioral of entity xil_defaultlib.debounce_buttons_tb
-Built simulation snapshot debounce_buttons_tb_behav
+Compiling architecture behavioral of entity xil_defaultlib.delay_control [delay_control_default]
+Compiling architecture behavioral of entity xil_defaultlib.delay_control_tb
+Built simulation snapshot delay_control_tb_behav

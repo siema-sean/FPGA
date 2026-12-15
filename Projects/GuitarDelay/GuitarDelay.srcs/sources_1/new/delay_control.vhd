@@ -49,6 +49,12 @@ architecture Behavioral of delay_control is
     signal digit_1_reg : unsigned(3 downto 0) := "0000";
     signal digit_2_reg : unsigned(3 downto 0) := "0000";
     signal digit_3_reg : unsigned(3 downto 0) := "0000";
+    
+    signal btn_up_rising_edge : std_logic := '0';
+    signal btn_down_rising_edge : std_logic := '0';
+    
+    signal btn_up_prev    : std_logic := '0';
+    signal btn_down_prev  : std_logic := '0';
 
 procedure update_digit(
     signal digit : inout unsigned(3 downto 0);
@@ -73,7 +79,24 @@ begin
     end if;
 end procedure;
 
+procedure btn_rising_edge(
+    btn : in std_logic;
+    signal btn_prev : inout std_logic;
+    signal btn_rising_edge : out std_logic
+) is 
 begin
+
+    btn_prev <= btn;
+
+    if btn = '1' and btn_prev = '0' then
+        btn_rising_edge <= '1';
+    else
+        btn_rising_edge <= '0';
+    end if;
+end procedure;
+
+begin
+
 -- Select which digit is being changed --
 process(switches)
 begin
@@ -100,23 +123,23 @@ begin
             digit_3_reg <= "0000";
 
         else
-
+            btn_rising_edge(btn_up, btn_up_prev, btn_up_rising_edge);
+            btn_rising_edge(btn_down, btn_down_prev, btn_down_rising_edge);
+            
             case sel is
 
                 when "11" =>
-                    update_digit(digit_1_reg, 1, btn_up, btn_down);
+                    update_digit(digit_1_reg, 1, btn_up_rising_edge, btn_down_rising_edge);
 
                 when "10" =>
-                    update_digit(digit_2_reg, 9, btn_up, btn_down);
+                    update_digit(digit_2_reg, 9, btn_up_rising_edge, btn_down_rising_edge);
 
                 when "01" =>
-                    update_digit(digit_3_reg, 9, btn_up, btn_down);
+                    update_digit(digit_3_reg, 9, btn_up_rising_edge, btn_down_rising_edge);
 
                 when others =>
                     null;
-
             end case;
-
         end if;
     end if;
 end process;

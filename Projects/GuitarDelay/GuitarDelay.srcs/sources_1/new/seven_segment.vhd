@@ -50,18 +50,18 @@ procedure binary_to_seven_segment(
     signal segments : out std_logic_vector(7 downto 0)
 ) is 
 begin 
-case binary is 
-    when "0000" => segments <= "10000001"; -- 0     
-    when "0001" => segments <= "11001111"; -- 1 
-    when "0010" => segments <= "10010010"; -- 2 
-    when "0011" => segments <= "10000110"; -- 3 
-    when "0100" => segments <= "11001100"; -- 4 
-    when "0101" => segments <= "10100100"; -- 5 
-    when "0110" => segments <= "10100000"; -- 6 
-    when "0111" => segments <= "10001111"; -- 7 
-    when "1000" => segments <= "10000000"; -- 8     
-    when "1001" => segments <= "10000100"; -- 9 
-    when others => segments <= "11111111";
+    case binary is
+        when "0000" => segments <= "11000000"; -- 0
+        when "0001" => segments <= "11111001"; -- 1
+        when "0010" => segments <= "10100100"; -- 2
+        when "0011" => segments <= "10110000"; -- 3
+        when "0100" => segments <= "10011001"; -- 4
+        when "0101" => segments <= "10010010"; -- 5
+        when "0110" => segments <= "10000010"; -- 6
+        when "0111" => segments <= "11111000"; -- 7
+        when "1000" => segments <= "10000000"; -- 8
+        when "1001" => segments <= "10010000"; -- 9
+        when others => segments <= "11111111"; -- Blank
     end case;
 end procedure;
 
@@ -71,7 +71,7 @@ signal clk_enable_1kHz : std_logic := '0';
 signal sel : unsigned(2 downto 0) := "000";
 
 begin
--- devide the clock --
+-- divide the clock --
 process(clk)
 begin
     if rising_edge(clk) then 
@@ -106,13 +106,13 @@ begin
     -- name of the effect: delay = 'dLy' --
     when "000" =>
         digit_an <= "01111111";
-        digit_ca <= "11000010"; -- d
+        digit_ca <= "10100001"; -- d
     when "001" =>
         digit_an <= "10111111";
-        digit_ca <= "11110001"; -- L
+        digit_ca <= "11100011"; -- L
     when "010" =>
         digit_an <= "11011111";
-        digit_ca <= "11000100"; -- y
+        digit_ca <= "10111011"; -- y
     -- display digits --
     when "011" =>
         digit_an <= "11110111";
