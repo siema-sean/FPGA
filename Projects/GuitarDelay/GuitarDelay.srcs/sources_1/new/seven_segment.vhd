@@ -34,9 +34,8 @@ use IEEE.NUMERIC_STD.ALL;
 entity seven_segment is
     Port (
     clk : in std_logic;
-    digit_1 : in std_logic_vector(3 downto 0);
-    digit_2 : in std_logic_vector(3 downto 0);
-    digit_3 : in std_logic_vector(3 downto 0);
+    mode : in std_logic_vector(1 downto 0);
+    value : in std_logic_vector(7 downto 0);
     
     digit_ca : out std_logic_vector(7 downto 0);
     digit_an : out std_logic_vector(7 downto 0)
@@ -44,6 +43,15 @@ entity seven_segment is
 end seven_segment;
 
 architecture Behavioral of seven_segment is
+
+signal clk_count : unsigned(16 downto 0) := (others => '0');
+signal clk_enable_1kHz : std_logic := '0';
+
+signal digit_1 : std_logic_vector(3 downto 0);
+signal digit_2 : std_logic_vector(3 downto 0);
+signal digit_3 : std_logic_vector(3 downto 0);
+
+signal sel : unsigned(2 downto 0) := "000";
 
 procedure binary_to_seven_segment(
     binary : in std_logic_vector(3 downto 0);
@@ -65,11 +73,6 @@ begin
     end case;
 end procedure;
 
-signal clk_count : unsigned(16 downto 0) := (others => '0');
-signal clk_enable_1kHz : std_logic := '0';
-
-signal sel : unsigned(2 downto 0) := "000";
-
 begin
 -- divide the clock --
 process(clk)
@@ -83,6 +86,17 @@ begin
             clk_count <= clk_count + 1;
         end if;
     end if;
+end process;
+
+-- Convert binary value into digits
+process(value)
+    variable val : integer range 0 to 255;
+begin
+    val := to_integer(unsigned(value));
+
+    digit_1 <= std_logic_vector(to_unsigned((val / 100) mod 10, 4));
+    digit_2 <= std_logic_vector(to_unsigned((val / 10) mod 10, 4));
+    digit_3 <= std_logic_vector(to_unsigned(val mod 10, 4));
 end process;
 
 -- Mux the display --
@@ -104,15 +118,46 @@ process(sel, digit_1, digit_2, digit_3)
 begin
     case sel is
     -- name of the effect: delay = 'dLy' --
-    when "000" =>
-        digit_an <= "01111111";
-        digit_ca <= "10100001"; -- d
-    when "001" =>
-        digit_an <= "10111111";
-        digit_ca <= "11000111"; -- L
-    when "010" =>
-        digit_an <= "11011111";
-        digit_ca <= "10010001"; -- y
+        when "000" =>
+            digit_an <= "01111111";
+        case mode is
+                
+                when "00" =>
+                    digit_ca <= "10100001"; -- d
+                when "01" =>
+                    digit_ca <= "10000100"; -- g
+                when "10" =>
+                    digit_ca <= "10111000"; -- F
+                when others =>
+                    digit_ca <= "11111111";
+            end case;
+
+        -- Second character
+        when "001" =>
+            digit_an <= "10111111";
+
+            case mode is
+                when "00" =>
+                    digit_ca <= "11000111"; -- L
+                when "01" =>
+                    digit_ca <= "11101010"; -- n
+                when "10" =>
+                    digit_ca <= "11100000"; -- b
+                when others =>
+                    digit_ca <= "11111111";
+            end case;
+
+        -- Third character
+        when "010" =>
+            digit_an <= "11011111";
+
+            case mode is
+                when "00" =>
+                    digit_ca <= "10010001"; -- y
+                when others =>
+                    digit_ca <= "11111111"; 
+            end case;
+    
     -- display digits --
     when "011" =>
         digit_an <= "11110111";

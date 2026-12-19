@@ -30,6 +30,9 @@ entity top is
         BTNU : in std_logic;
         BTNC : in std_logic;
         BTND : in std_logic;
+        BTNL : in std_logic;
+        BTNR : in std_logic;
+        
         SW : in std_logic_vector(2 downto 0);
         
         SSEG_CA : out std_logic_vector(7 downto 0);
@@ -43,11 +46,12 @@ architecture Behavioral of top is
 signal btnu_db : std_logic;
 signal btnc_db : std_logic;
 signal btnd_db : std_logic;
+signal btnl_db : std_logic;
+signal btnr_db : std_logic;
 
--- Digits --
-signal display_digit_1 : std_logic_vector(3 downto 0);
-signal display_digit_2 : std_logic_vector(3 downto 0);
-signal display_digit_3 : std_logic_vector(3 downto 0);
+-- Display --
+signal display_mode : std_logic_vector(1 downto 0);
+signal display_value : std_logic_vector(7 downto 0);
 
 begin
 debounceU : entity work.debounce_buttons 
@@ -71,6 +75,20 @@ debounceD : entity work.debounce_buttons
         btn_out => btnd_db
     );
     
+debounceL : entity work.debounce_buttons 
+    port map (
+        clk => CLK,
+        btn_in => BTNL,
+        btn_out => btnl_db
+    );
+
+debounceR : entity work.debounce_buttons 
+    port map (
+        clk => CLK,
+        btn_in => BTNR,
+        btn_out => btnr_db
+    );
+    
 State_machine : entity work.delay_control
     port map (
         clk => CLK,
@@ -78,18 +96,18 @@ State_machine : entity work.delay_control
         switches => SW,
         btn_up => btnu_db,
         btn_down => btnd_db,
+        btn_left => btnl_db,
+        btn_right => btnr_db,
         
-        digit_1 => display_digit_1,
-        digit_2 => display_digit_2,
-        digit_3 => display_digit_3
+        display_reg => display_value,
+        display_mode => display_mode
     );
     
 Display : entity work.seven_segment
     port map (
         clk => CLK,
-        digit_1 => display_digit_1,
-        digit_2 => display_digit_2,
-        digit_3 => display_digit_3,
+        mode => display_mode,
+        value => display_value,
         
         digit_ca => SSEG_CA,
         digit_an => SSEG_AN
