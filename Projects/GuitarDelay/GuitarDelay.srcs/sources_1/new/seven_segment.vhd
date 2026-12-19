@@ -114,7 +114,7 @@ begin
 end process;
 
 -- Display the digits --
-process(sel, digit_1, digit_2, digit_3)
+process(sel, mode, digit_1, digit_2, digit_3)
 begin
     case sel is
     -- name of the effect: delay = 'dLy' --
@@ -125,9 +125,9 @@ begin
                 when "00" =>
                     digit_ca <= "10100001"; -- d
                 when "01" =>
-                    digit_ca <= "10000100"; -- g
+                    digit_ca <= "10010000"; -- g
                 when "10" =>
-                    digit_ca <= "10111000"; -- F
+                    digit_ca <= "10001110"; -- F
                 when others =>
                     digit_ca <= "11111111";
             end case;
@@ -140,9 +140,9 @@ begin
                 when "00" =>
                     digit_ca <= "11000111"; -- L
                 when "01" =>
-                    digit_ca <= "11101010"; -- n
+                    digit_ca <= "10101011"; -- n
                 when "10" =>
-                    digit_ca <= "11100000"; -- b
+                    digit_ca <= "10000011"; -- b
                 when others =>
                     digit_ca <= "11111111";
             end case;

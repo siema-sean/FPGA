@@ -179,7 +179,6 @@ end process;
 process(mode_sel, delay_reg, gain_reg, feedback_reg)
 begin
     display_mode <= std_logic_vector(mode_sel);
-
     case mode_sel is
         when "00" =>
             display_reg <= std_logic_vector(delay_reg);
@@ -204,8 +203,6 @@ begin
             delay_reg <= x"00";
             gain_reg <= x"64";
             feedback_reg <= x"00";
-            display_reg <= x"00";
-            display_mode <= "00";
             
         else
             case mode_sel is
@@ -223,8 +220,9 @@ begin
                      update_value(feedback_reg, FEEDBACK_MAX_VALUE,
                                 adjustment_step,
                                 btn_up_rising_edge, btn_down_rising_edge);
+                when others => 
+                    null;
             end case;
-            display_mode <= std_logic_vector(mode_sel);
         end if;
     end if;
 end process;

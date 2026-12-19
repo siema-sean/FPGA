@@ -3,8 +3,8 @@
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Tue Dec 15 21:10:24 2026
-# Process ID         : 9412
+# Start of session at: Sat Dec 19 15:16:34 2026
+# Process ID         : 6640
 # Current directory  : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/impl_1
 # Command line       : vivado.exe -log top.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source top.tcl -notrace
 # Log file           : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/impl_1/top.vdi
@@ -17,8 +17,8 @@
 # CPU Physical cores : 6
 # CPU Logical cores  : 6
 # Host memory        : 34307 MB
-# Swap memory        : 12346 MB
-# Total Virtual      : 46653 MB
-# Available Virtual  : 25058 MB
+# Swap memory        : 5100 MB
+# Total Virtual      : 39407 MB
+# Available Virtual  : 24337 MB
 #-----------------------------------------------------------
 source top.tcl -notrace
