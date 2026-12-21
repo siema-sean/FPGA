@@ -4,5 +4,10 @@ Jun 16 2026
 11:10:11
 F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd,1797229610,vhdl,,,,debounce_buttons_tb,,,,,,,,
 F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/delay_control_tb.vhd,1797227633,vhdl,,,,delay_control_tb,,,,,,,,
-F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd,1797229838,vhdl,F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd,,,debounce_buttons,,,,,,,,
-F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/delay_control.vhd,1797320817,vhdl,,,,delay_control,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/uart_tx_tb.vhd,1797816502,vhdl,,,,uart_tx_tb,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd,1797229976,vhdl,F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd;F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd,,,debounce_buttons,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/delay_control.vhd,1797646128,vhdl,F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd,,,delay_control,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/seven_segment.vhd,1797647211,vhdl,F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd,,,seven_segment,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/top.vhd,1797643458,vhdl,,,,top,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_rx.vhd,1797811408,vhdl,,,,uart_rx,,,,,,,,
+F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_tx.vhd,1797811087,vhdl,,,,uart_tx,,,,,,,,

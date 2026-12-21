@@ -1,0 +1,14 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../GuitarDelay.srcs/sources_1/new/debounce_buttons.vhd" \
+"../../../../GuitarDelay.srcs/sources_1/new/delay_control.vhd" \
+"../../../../GuitarDelay.srcs/sources_1/new/seven_segment.vhd" \
+"../../../../GuitarDelay.srcs/sources_1/new/top.vhd" \
+"../../../../GuitarDelay.srcs/sources_1/new/uart_tx.vhd" \
+"../../../../GuitarDelay.srcs/sources_1/new/uart_rx.vhd" \
+"../../../../GuitarDelay.srcs/sim_1/new/delay_control_tb.vhd" \
+"../../../../GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd" \
+"../../../../GuitarDelay.srcs/sim_1/new/uart_tx_tb.vhd" \
+
+# Do not sort compile order
+nosort
