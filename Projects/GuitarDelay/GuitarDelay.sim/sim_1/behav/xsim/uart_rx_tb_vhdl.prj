@@ -9,6 +9,7 @@ vhdl xil_defaultlib  \
 "../../../../GuitarDelay.srcs/sim_1/new/delay_control_tb.vhd" \
 "../../../../GuitarDelay.srcs/sim_1/new/debounce_buttons_tb.vhd" \
 "../../../../GuitarDelay.srcs/sim_1/new/uart_tx_tb.vhd" \
+"../../../../GuitarDelay.srcs/sim_1/new/uart_rx_tb.vhd" \
 
 # Do not sort compile order
 nosort
