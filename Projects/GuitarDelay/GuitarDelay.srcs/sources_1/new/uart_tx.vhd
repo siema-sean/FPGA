@@ -36,7 +36,8 @@ entity uart_tx is
         tx_data : in std_logic_vector(7 downto 0);
         
         tx_out : out std_logic;
-        tx_busy : out std_logic
+        tx_busy : out std_logic;
+        tx_done : out std_logic
     );
 end uart_tx;
 
@@ -68,9 +69,12 @@ begin
                 bit_index <= 0;
                 data_reg  <= (others => '0');
                 tx_reg    <= '1';
+                tx_done <= '0';
 
             else
-
+                
+                tx_done <= '0';
+                
                 case state is
                     when IDLE =>
 
@@ -114,6 +118,7 @@ begin
                     when STOP =>
 
                         if clk_count = CLKS_PER_BIT-1 then
+                            tx_done <= '1';
                             clk_count <= 0;
                             state <= IDLE;
                         else
