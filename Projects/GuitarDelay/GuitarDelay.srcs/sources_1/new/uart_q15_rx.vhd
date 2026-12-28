@@ -15,18 +15,19 @@
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
+-- The UART reciver protocol is as follows:
+
+-- 1. Send two alignment bytes
+
+-- 2. Send two bytes denoting the number of bytes expected to be recieved
+
+-- 3. Send data bytes
 ----------------------------------------------------------------------------------
 
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
 
 entity uart_q15_rx is
     generic (
