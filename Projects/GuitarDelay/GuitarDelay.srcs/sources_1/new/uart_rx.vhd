@@ -42,7 +42,7 @@ end uart_rx;
 
 architecture Behavioral of uart_rx is
 
-    constant CLKS_PER_BIT : integer := CLK_FREQ / BAUD_RATE;
+    constant CLKS_PER_BIT : integer := CLK_FREQ / BAUD_RATE; -- 1M/115200 = 868.05 clks per bit
 
     type state_type is (IDLE, START, DATA, STOP);
     signal state : state_type := IDLE;
