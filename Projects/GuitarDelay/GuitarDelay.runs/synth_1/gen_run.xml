@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1798508589">
-  <File Type="PA-TCL" Name="uart_echo_top.tcl"/>
-  <File Type="REPORTS-TCL" Name="uart_echo_top_reports.tcl"/>
-  <File Type="RDS-RDS" Name="uart_echo_top.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="uart_echo_top_drc_synth.rpt"/>
-  <File Type="RDS-UTIL" Name="uart_echo_top_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="uart_echo_top_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="uart_echo_top.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="uart_echo_top_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="uart_echo_top_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1798514760">
+  <File Type="PA-TCL" Name="uart_q15_echo_top.tcl"/>
+  <File Type="REPORTS-TCL" Name="uart_q15_echo_top_reports.tcl"/>
+  <File Type="RDS-RDS" Name="uart_q15_echo_top.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="uart_q15_echo_top_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="uart_q15_echo_top_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="uart_q15_echo_top_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="uart_q15_echo_top.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="uart_q15_echo_top_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="uart_q15_echo_top_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/debounce_buttons.vhd">
@@ -65,9 +65,21 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/fifo.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/uart_q15_echo_top.vhd">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="uart_echo_top"/>
+      <Option Name="TopModule" Val="uart_q15_echo_top"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">

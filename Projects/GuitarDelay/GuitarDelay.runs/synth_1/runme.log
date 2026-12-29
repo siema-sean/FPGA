@@ -1,6 +1,6 @@
 
 *** Running vivado
-    with args -log uart_echo_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source uart_echo_top.tcl
+    with args -log uart_q15_echo_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source uart_q15_echo_top.tcl
 
 
 INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 18-nov-2027.
@@ -9,11 +9,11 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
 # IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
 # SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-# Start of session at: Tue Dec 29 14:43:11 2026
-# Process ID         : 16616
+# Start of session at: Tue Dec 29 16:26:02 2026
+# Process ID         : 5488
 # Current directory  : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1
-# Command line       : vivado.exe -log uart_echo_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source uart_echo_top.tcl
-# Log file           : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/uart_echo_top.vds
+# Command line       : vivado.exe -log uart_q15_echo_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source uart_q15_echo_top.tcl
+# Log file           : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/uart_q15_echo_top.vds
 # Journal file       : F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1\vivado.jou
 # Running On         : GGPC
 # Platform           : Windows 10
@@ -25,20 +25,20 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
 # Host memory        : 34307 MB
 # Swap memory        : 3077 MB
 # Total Virtual      : 37384 MB
-# Available Virtual  : 17375 MB
+# Available Virtual  : 16659 MB
 #-----------------------------------------------------------
 
 ****** Vivado v2026.1 (64-bit)
   **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Tue Dec 29 14:43:11 2026
+  **** Start of session at: Tue Dec 29 16:26:02 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
-source uart_echo_top.tcl -notrace
-create_project: Time (s): cpu = 00:00:18 ; elapsed = 00:00:52 . Memory (MB): peak = 590.699 ; gain = 266.047
-Command: synth_design -top uart_echo_top -part xc7a100tcsg324-1
+source uart_q15_echo_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:17 ; elapsed = 00:00:10 . Memory (MB): peak = 593.379 ; gain = 270.164
+Command: synth_design -top uart_q15_echo_top -part xc7a100tcsg324-1
 Starting synth_design
 Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
 INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a100t'
@@ -46,29 +46,38 @@ INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Designutils 20-5008] Incremental synthesis strategy default
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 18416
+INFO: [Synth 8-7075] Helper process launched with PID 18424
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1369.281 ; gain = 577.953
+Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1369.309 ; gain = 577.773
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-638] synthesizing module 'uart_echo_top' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_echo_top.vhd:42]
+INFO: [Synth 8-638] synthesizing module 'uart_q15_echo_top' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_echo_top.vhd:40]
 INFO: [Synth 8-638] synthesizing module 'uart_rx' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_rx.vhd:43]
 INFO: [Synth 8-256] done synthesizing module 'uart_rx' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_rx.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'uart_q15_rx' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_rx.vhd:50]
+INFO: [Synth 8-256] done synthesizing module 'uart_q15_rx' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_rx.vhd:50]
+INFO: [Synth 8-638] synthesizing module 'fifo' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/fifo.vhd:49]
+	Parameter g_WIDTH bound to: 16 - type: integer 
+	Parameter g_DEPTH bound to: 32 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'fifo' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/fifo.vhd:49]
+INFO: [Synth 8-638] synthesizing module 'uart_q15_tx' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_tx.vhd:44]
+INFO: [Synth 8-256] done synthesizing module 'uart_q15_tx' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_tx.vhd:44]
 INFO: [Synth 8-638] synthesizing module 'uart_tx' [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_tx.vhd:44]
 INFO: [Synth 8-256] done synthesizing module 'uart_tx' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_tx.vhd:44]
-INFO: [Synth 8-256] done synthesizing module 'uart_echo_top' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_echo_top.vhd:42]
+INFO: [Synth 8-256] done synthesizing module 'uart_q15_echo_top' (0#1) [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_echo_top.vhd:40]
+WARNING: [Synth 8-6014] Unused sequential element decoder_valid_reg was removed.  [F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.srcs/sources_1/new/uart_q15_echo_top.vhd:128]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1490.176 ; gain = 698.848
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1490.570 ; gain = 699.035
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1490.176 ; gain = 698.848
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1490.570 ; gain = 699.035
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1490.176 ; gain = 698.848
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1490.570 ; gain = 699.035
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1490.176 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1490.570 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -264,34 +273,35 @@ WARNING: [Vivado 12-584] No ports matched 'ampSD'. [F:/FPGA/FPGA/Nexys-A7-100T-M
 CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [F:/FPGA/FPGA/Nexys-A7-100T-Master.xdc:214]
 Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
 Finished Parsing XDC File [F:/FPGA/FPGA/Nexys-A7-100T-Master.xdc]
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [F:/FPGA/FPGA/Nexys-A7-100T-Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/uart_echo_top_propImpl.xdc].
-Resolution: To avoid this warning, move constraints listed in [.Xil/uart_echo_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [F:/FPGA/FPGA/Nexys-A7-100T-Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/uart_q15_echo_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/uart_q15_echo_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1508.801 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1560.340 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1513.820 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1561.312 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1513.820 ; gain = 722.492
+Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1561.312 ; gain = 769.777
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1513.820 ; gain = 722.492
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1561.312 ; gain = 769.777
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1513.820 ; gain = 722.492
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1561.312 ; gain = 769.777
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_rx'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_q15_rx'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_q15_tx'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_tx'
-INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'uart_echo_top'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -304,45 +314,72 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
+           wait_header_1 |                              000 |                              000
+           wait_header_2 |                              001 |                              001
+         wait_count_high |                              010 |                              010
+          wait_count_low |                              011 |                              011
+               wait_high |                              100 |                              100
+                wait_low |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart_q15_rx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    idle |                              000 |                              000
+               send_high |                              001 |                              001
+               wait_high |                              010 |                              010
+                send_low |                              011 |                              011
+                wait_low |                              100 |                              100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart_q15_tx'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
                     idle |                               00 |                               00
                    start |                               01 |                               01
                     data |                               10 |                               10
                     stop |                               11 |                               11
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'uart_tx'
----------------------------------------------------------------------------------------------------
-                   State |                     New Encoding |                Previous Encoding 
----------------------------------------------------------------------------------------------------
-                    idle |                              001 |                               00
-                    send |                              010 |                               01
-               wait_done |                              100 |                               10
----------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'uart_echo_top'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1513.820 ; gain = 722.492
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 1561.312 ; gain = 769.777
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
+	   2 Input   16 Bit       Adders := 1     
 	   2 Input   10 Bit       Adders := 2     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 2     
 	   2 Input    3 Bit       Adders := 2     
 +---Registers : 
+	               16 Bit    Registers := 4     
 	               10 Bit    Registers := 2     
-	                8 Bit    Registers := 3     
+	                8 Bit    Registers := 5     
+	                7 Bit    Registers := 1     
+	                5 Bit    Registers := 1     
 	                3 Bit    Registers := 2     
-	                1 Bit    Registers := 7     
+	                1 Bit    Registers := 12    
++---RAMs : 
+	              512 Bit	(32 X 16 bit)          RAMs := 1     
 +---Muxes : 
+	   6 Input   16 Bit        Muxes := 1     
 	   4 Input   10 Bit        Muxes := 2     
 	   4 Input    8 Bit        Muxes := 1     
-	   2 Input    3 Bit        Muxes := 1     
+	   5 Input    8 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 3     
+	   2 Input    3 Bit        Muxes := 5     
 	   4 Input    3 Bit        Muxes := 2     
+	   6 Input    3 Bit        Muxes := 1     
+	   5 Input    3 Bit        Muxes := 1     
 	   4 Input    2 Bit        Muxes := 2     
-	   2 Input    2 Bit        Muxes := 1     
-	   2 Input    1 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 11    
 	   4 Input    1 Bit        Muxes := 10    
-	   3 Input    1 Bit        Muxes := 3     
+	   6 Input    1 Bit        Muxes := 6     
+	   5 Input    1 Bit        Muxes := 5     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -359,25 +396,54 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 1571.812 ; gain = 780.484
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:32 . Memory (MB): peak = 1579.375 ; gain = 787.840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------------+------------------------------+-----------+----------------------+-------------+
+|Module Name       | RTL Object                   | Inference | Size (Depth x Width) | Primitives  | 
++------------------+------------------------------+-----------+----------------------+-------------+
+|uart_q15_echo_top | samples_fifo/r_FIFO_DATA_reg | Implied   | 32 x 16              | RAM32M x 3  | 
++------------------+------------------------------+-----------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:35 ; elapsed = 00:00:36 . Memory (MB): peak = 1706.828 ; gain = 915.500
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1724.562 ; gain = 933.027
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:35 ; elapsed = 00:00:36 . Memory (MB): peak = 1736.855 ; gain = 945.527
+Finished Timing Optimization : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1745.801 ; gain = 954.266
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------------+------------------------------+-----------+----------------------+-------------+
+|Module Name       | RTL Object                   | Inference | Size (Depth x Width) | Primitives  | 
++------------------+------------------------------+-----------+----------------------+-------------+
+|uart_q15_echo_top | samples_fifo/r_FIFO_DATA_reg | Implied   | 32 x 16              | RAM32M x 3  | 
++------------------+------------------------------+-----------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:35 ; elapsed = 00:00:37 . Memory (MB): peak = 1736.855 ; gain = 945.527
+Finished Technology Mapping : Time (s): cpu = 00:00:38 ; elapsed = 00:00:40 . Memory (MB): peak = 1746.469 ; gain = 954.934
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -395,37 +461,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -438,41 +504,47 @@ Report BlackBoxes:
 +-+--------------+----------+
 
 Report Cell Usage: 
-+------+-----+------+
-|      |Cell |Count |
-+------+-----+------+
-|1     |BUFG |     1|
-|2     |LUT2 |     6|
-|3     |LUT3 |    15|
-|4     |LUT4 |     5|
-|5     |LUT5 |    13|
-|6     |LUT6 |    39|
-|7     |FDRE |    60|
-|8     |FDSE |     4|
-|9     |IBUF |     3|
-|10    |OBUF |     1|
-+------+-----+------+
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |     6|
+|3     |LUT1   |    20|
+|4     |LUT2   |    15|
+|5     |LUT3   |    28|
+|6     |LUT4   |    39|
+|7     |LUT5   |    23|
+|8     |LUT6   |    46|
+|9     |RAM32M |     3|
+|10    |FDRE   |   162|
+|11    |FDSE   |     3|
+|12    |IBUF   |     3|
+|13    |OBUF   |     1|
++------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:41 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:40 . Memory (MB): peak = 1992.719 ; gain = 1177.746
-Synthesis Optimization Complete : Time (s): cpu = 00:00:42 ; elapsed = 00:00:43 . Memory (MB): peak = 1992.719 ; gain = 1201.391
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:01:28 . Memory (MB): peak = 2009.637 ; gain = 1147.359
+Synthesis Optimization Complete : Time (s): cpu = 00:00:45 ; elapsed = 00:01:31 . Memory (MB): peak = 2009.637 ; gain = 1218.102
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2001.902 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2018.801 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 9 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2005.574 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2022.496 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
-No Unisim elements were transformed.
+  A total of 3 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 3 instances
 
-Synth Design complete | Checksum: db6e9fa2
+Synth Design complete | Checksum: 73eb5980
 INFO: [Common 17-83] Releasing license: Vivado_Synthesis
-26 Infos, 63 Warnings, 63 Critical Warnings and 0 Errors encountered.
+36 Infos, 64 Warnings, 63 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:47 ; elapsed = 00:00:51 . Memory (MB): peak = 2005.574 ; gain = 1414.875
+synth_design: Time (s): cpu = 00:00:50 ; elapsed = 00:01:39 . Memory (MB): peak = 2022.496 ; gain = 1429.117
 INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2005.574 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/uart_echo_top.dcp' has been generated.
-INFO: [Vivado 12-24828] Executing command : report_utilization -file uart_echo_top_utilization_synth.rpt -pb uart_echo_top_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 14:44:59 2026...
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2022.496 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'F:/FPGA/FPGA/Projects/GuitarDelay/GuitarDelay.runs/synth_1/uart_q15_echo_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file uart_q15_echo_top_utilization_synth.rpt -pb uart_q15_echo_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 29 16:27:55 2026...
