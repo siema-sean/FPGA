@@ -6,7 +6,7 @@ import time
 # UART Configuration
 # ----------------------------------
 
-PORT = "COM5"          # Change to your FPGA's COM port
+PORT = "COM4"          # Change to your FPGA's COM port
 BAUD_RATE = 115200
 TIMEOUT = 2            # Seconds
 

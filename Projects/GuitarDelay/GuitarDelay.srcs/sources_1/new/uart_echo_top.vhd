@@ -30,7 +30,6 @@ entity uart_echo_top is
     Port (
     
     CLK : in std_logic;
-    RST : in std_logic;
     
     BTNC : in std_logic;
     
@@ -61,7 +60,7 @@ process(clk)
 begin
     if rising_edge(clk) then
 
-        if rst = '1' then
+        if BTNC = '1' then
             state <= IDLE;
             tx_data <= (others => '0');
             tx_start <= '0';

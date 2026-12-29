@@ -41,4 +41,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
+EAStep vivado -log uart_echo_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source uart_echo_top.tcl

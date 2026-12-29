@@ -4,9 +4,14 @@ import matplotlib.pyplot as plt
 from generate_coeffs import create_coefficients, plot_filter_response
 from generate_signals import create_chirp_signal, plot_spectrogram
 
-"""  The goal of this module is to compare the outputs of the FPGA with a simulated reference as a means to guarantee the correctness of the decimation filter implementation.
+"""  
+    The goal of this module is to compare the outputs of the FPGA with a simulated reference as a means to guarantee the correctness of the decimation filter implementation.
 
-    The signal will be sampled at 200kHz, and then decimatied by a factor of 4."""
+    The signal will be sampled at 200kHz, and then decimatied by a factor of 4.
+    
+    This yeilds a sampling frequency of 50kHz, with a nyquist frequency of 25kHz.
+
+"""
 
 fs = 200000  # Sampling frequency
 M = 4        # Decimation factor
