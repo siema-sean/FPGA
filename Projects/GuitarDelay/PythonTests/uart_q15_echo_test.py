@@ -14,7 +14,9 @@ TIMEOUT = 2
 # Q15 Test Configuration
 # ----------------------------------
 
-# Signed 16-bit Q15 values
+ALIGNMENT_HIGH = 0xFF
+ALIGNMENT_LOW = 0xAA
+
 test_values = [
     0,
     16384,
@@ -27,11 +29,25 @@ test_values = [
     -12345
 ]
 
-# Convert signed Q15 values into unsigned 16-bit
-# representations, then split into big-endian bytes.
+# ----------------------------------
+# Construct Packet
+# ----------------------------------
+
 test_data = bytearray()
 
+# Alignment bytes
+test_data.append(ALIGNMENT_HIGH)
+test_data.append(ALIGNMENT_LOW)
+
+# Number of Q15 samples (16-bit big-endian)
+sample_count = len(test_values)
+
+test_data.append((sample_count >> 8) & 0xFF)
+test_data.append(sample_count & 0xFF)
+
+# Q15 sample data (16-bit big-endian)
 for value in test_values:
+
     unsigned_value = value & 0xFFFF
 
     test_data.append((unsigned_value >> 8) & 0xFF)
@@ -62,42 +78,41 @@ except serial.SerialException as e:
 # ----------------------------------
 
 try:
+
     time.sleep(0.2)
     ser.reset_input_buffer()
 
     print("\nSending Q15 values:")
 
     for value in test_values:
-        print(f"{value:6d}  ->  {value / 32768: .6f}")
+        print(f"{value:6d} -> {value / 32768: .6f}")
 
-    print("\nTransmitted bytes:")
+    print("\nTransmitted packet:")
     print(test_data.hex(" ").upper())
 
-    # Send all bytes
+    # Send packet
     bytes_sent = ser.write(test_data)
     ser.flush()
 
     print(f"\nBytes sent: {bytes_sent}")
 
-    # Receive the echoed bytes
-    expected_bytes = len(test_data)
+    # Receive only the echoed sample data
+    expected_bytes = len(test_values) * 2
     received_data = ser.read(expected_bytes)
 
     print("\nReceived bytes:")
     print(received_data.hex(" ").upper())
 
     # ----------------------------------
-    # Reconstruct Received Q15 Values
+    # Decode Received Q15 Values
     # ----------------------------------
 
     received_values = []
 
     for i in range(0, len(received_data) - 1, 2):
 
-        # Reconstruct big-endian 16-bit value
         value = (received_data[i] << 8) | received_data[i + 1]
 
-        # Convert unsigned 16-bit to signed 16-bit
         if value >= 0x8000:
             value -= 0x10000
 
@@ -109,7 +124,7 @@ try:
 
     print("\n----- TEST RESULTS -----")
 
-    if received_data == test_data:
+    if received_data == test_data[4:]:
         print("SUCCESS: All Q15 values echoed correctly!")
 
     else:
@@ -125,20 +140,13 @@ try:
 
             print(
                 f"Sample {i}: "
-                f"Sent {sent:6d} ({sent / 32768: .6f}), "
+                f"Sent {sent:6d}, "
                 f"Received {received:6d} "
-                f"({received / 32768: .6f}) "
                 f"[{status}]"
             )
 
         else:
-            print(
-                f"Sample {i}: "
-                f"Sent {sent:6d}, Received: MISSING"
-            )
-
-    if len(received_data) > expected_bytes:
-        print("Unexpected additional bytes received.")
+            print(f"Sample {i}: Sent {sent:6d}, Received: MISSING")
 
 finally:
     ser.close()
