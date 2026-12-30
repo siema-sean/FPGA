@@ -7,7 +7,7 @@ import numpy as np
 fs = 200000 
 
 coefficients = remez(
-    120,
+    200,
     [0, 20000, 25000, fs/2],
     [1, 0],
     weight=[1, 10],
@@ -28,31 +28,56 @@ def plot_filter_response(coefficients, fs):
 
 def print_coefficients(coefficients):
 
-    N = 15  # Fractional bits
+    N = 15
     WIDTH = 16
+    HEX_DIGITS = WIDTH // 4
+    DECIMATION_FACTOR = 4
 
-    # Only retain first half of symmetric coefficients
-    half_coefficients = coefficients[:len(coefficients)//2]
+    # Check coefficient range
+    if np.any(coefficients < -1.0) or np.any(coefficients >= 1.0):
+        raise ValueError("Coefficients outside Q15 range")
 
-    # Convert floating-point coefficients to fixed-point
-    fixed_coefficients = np.round(
-        half_coefficients * (2**N)
-    ).astype(int)
+    if len(coefficients) % DECIMATION_FACTOR != 0:
+        raise ValueError("Coefficient count must be divisible by 4")
 
-    print("type coefficient_array is array (0 to "
-          f"{len(half_coefficients)-1}) of signed({WIDTH-1} downto 0);")
+    # Split coefficients into four phases
+    phases = [
+        coefficients[phase::DECIMATION_FACTOR]
+        for phase in range(DECIMATION_FACTOR)
+    ]
 
-    print("\nconstant FIR_COEFFICIENTS : coefficient_array := (")
+    print(
+        f"type coefficient_array is array "
+        f"(0 to {len(phases[0])-1}) "
+        f"of signed({WIDTH-1} downto 0);"
+    )
 
-    for i, coefficient in enumerate(fixed_coefficients):
+    # Generate each phase
+    for phase, phase_coefficients in enumerate(phases):
 
-        binary = format(coefficient % (2**WIDTH), f'0{WIDTH}b')
+        # Convert floating-point coefficients to Q15
+        fixed_coefficients = np.round(
+            phase_coefficients * (2**N)
+        ).astype(int)
 
-        comma = "," if i < len(fixed_coefficients)-1 else ""
+        print(
+            f"\nconstant PHASE_{phase}_COEFFICIENTS "
+            f": coefficient_array := ("
+        )
 
-        print(f'    {i} => "{binary}"{comma}')
+        for i, coefficient in enumerate(fixed_coefficients):
 
-    print(");")
+            hex_val = format(
+                coefficient & ((1 << WIDTH) - 1),
+                f'0{HEX_DIGITS}X'
+            )
+
+            comma = "," if i < len(fixed_coefficients)-1 else ""
+
+            print(f'    {i} => x"{hex_val}"{comma}')
+
+        print(");")
+
 
 def create_coefficients(fs, N, fcuttoff, fstopoff):
 
@@ -69,5 +94,20 @@ def create_coefficients(fs, N, fcuttoff, fstopoff):
 def return_coefficients(coefficients):
     return coefficients
 
-#print_coefficients(coefficients)
+# print("Minimum:", np.min(coefficients))
+# print("Maximum:", np.max(coefficients))
+# print("Maximum absolute:", np.max(np.abs(coefficients)))
+
+# print("First coefficient:", coefficients[0])
+# print("Middle coefficient:", coefficients[len(coefficients)//2])
+
+# phases = [
+#     coefficients[i::4]
+#     for i in range(4)
+# ]
+
+# print(np.allclose(phases[0], phases[3][::-1]))
+# print(np.allclose(phases[1], phases[2][::-1]))
+
+print_coefficients(coefficients)
 #plot_filter_response(coefficients, fs)
