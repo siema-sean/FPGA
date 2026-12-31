@@ -18,6 +18,9 @@
 
 -- Design based off of
 -- https://vhdlwhiz.com/part-5-polyphase-fir-filters/
+-- 
+-- The A7100T model used for thsi project uses DSP48E1 slices
+-- with a 25 × 18-bit multiplier and a 48-bit accumulator.
 ----------------------------------------------------------------------------------
 
 
@@ -68,6 +71,7 @@ architecture rtl of fir_polyphase is
     signal tap_index : integer range 0 to TAPS_PER_PHASE - 1 := 0;
     signal mac_active : std_logic := '0';
     
+    signal mac_delay_line : delay_line_t;
     
 procedure mac (
     signal accumulator : inout signed(ACC_WIDTH - 1 downto 0);
@@ -152,6 +156,8 @@ begin
 
                 if data_in_valid = '1' and
                    input_phase = PHASES - 1 then
+                   
+                    mac_delay_line <= delay_line;
 
                     accum <= (others => (others => '0'));
                     tap_index <= 0;
@@ -162,29 +168,29 @@ begin
             else
 
                 -- Calculate the four products
-                p0 := delay_line(4 * tap_index) *
+                p0 := mac_delay_line(4 * tap_index) *
                       PHASE_0_COEFFICIENTS(tap_index);
 
-                p1 := delay_line(4 * tap_index + 1) *
+                p1 := mac_delay_line(4 * tap_index + 1) *
                       PHASE_1_COEFFICIENTS(tap_index);
 
-                p2 := delay_line(4 * tap_index + 2) *
+                p2 := mac_delay_line(4 * tap_index + 2) *
                       PHASE_2_COEFFICIENTS(tap_index);
 
-                p3 := delay_line(4 * tap_index + 3) *
+                p3 := mac_delay_line(4 * tap_index + 3) *
                       PHASE_3_COEFFICIENTS(tap_index);
 
                 -- Accumulate the four products
-                mac(accum(0), delay_line(4 * tap_index),
+                mac(accum(0), mac_delay_line(4 * tap_index),
                     PHASE_0_COEFFICIENTS(tap_index));
 
-                mac(accum(1), delay_line(4 * tap_index + 1),
+                mac(accum(1), mac_delay_line(4 * tap_index + 1),
                     PHASE_1_COEFFICIENTS(tap_index));
 
-                mac(accum(2), delay_line(4 * tap_index + 2),
+                mac(accum(2), mac_delay_line(4 * tap_index + 2),
                     PHASE_2_COEFFICIENTS(tap_index));
 
-                mac(accum(3), delay_line(4 * tap_index + 3),
+                mac(accum(3), mac_delay_line(4 * tap_index + 3),
                     PHASE_3_COEFFICIENTS(tap_index));
 
                 if tap_index = TAPS_PER_PHASE - 1 then
