@@ -15,7 +15,13 @@
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
+
+-- Tests the impulse response of the filter, 
+-- producing one phase of filter coeffs
+
+-- Tests the step response of the filter,
+-- produces DC
+
 ----------------------------------------------------------------------------------
 
 
@@ -63,7 +69,32 @@ begin
         
         clk <= not clk after 5ns;
         
-        p_TEST : process
+--        IMPULSE_RESPONSE : process
+--        begin
+--            rst <= '1';
+--            wait until rising_edge(clk);
+--            wait until rising_edge(clk);
+--            rst <= '0';
+            
+--            data_in_valid <= '1';
+--            data_in <= x"7FFF";
+--            wait until falling_edge(clk);
+            
+--            data_in_valid <= '0';
+            
+--            for i in 0 to COEFF_COUNT - 1 loop
+--                data_in_valid <= '1';
+--                wait until rising_edge(clk);
+--                data_in <= x"0000";
+                
+--                data_in_valid <= '0';
+--            end loop;
+        
+--            wait;
+            
+--        end process;
+        
+        STEP_RESPONSE : process
         begin
             rst <= '1';
             wait until rising_edge(clk);
@@ -79,7 +110,7 @@ begin
             for i in 0 to COEFF_COUNT - 1 loop
                 data_in_valid <= '1';
                 wait until rising_edge(clk);
-                data_in <= x"0000";
+                data_in <= x"7FFF";
                 
                 data_in_valid <= '0';
             end loop;
@@ -87,5 +118,7 @@ begin
             wait;
             
         end process;
+        
+        
 
 end Behavioral;
