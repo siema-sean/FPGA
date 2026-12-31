@@ -154,20 +154,7 @@ begin
 
             data_out_valid <= '0';
 
-            if mac_active = '0' then
-
-                if data_in_valid = '1' and
-                   input_phase = PHASES - 1 then
-
-                    mac_delay_line <= delay_line;
-
-                    accum <= (others => (others => '0'));
-                    tap_index <= 0;
-                    mac_active <= '1';
-
-                end if;
-
-            else
+            if mac_active = '1' then
 
                 -- Initialise final summation
                 total := (others => '0');
@@ -252,9 +239,22 @@ begin
                 end if;
 
             end if;
+            
+            if data_in_valid = '1' and
+                   input_phase = PHASES - 1 then
+
+                    mac_delay_line(0) <= data_in;
+                    for i in 1 to COEFF_COUNT - 1 loop
+                        mac_delay_line(i) <= delay_line(i-1);
+                    end loop;
+
+                    accum <= (others => (others => '0'));
+                    tap_index <= 0;
+                    mac_active <= '1';
+
+            end if;
         end if;
     end if;
-
 end process;
 
 end architecture rtl;
