@@ -62,10 +62,11 @@ architecture rtl of fir_polyphase is
     signal input_phase : integer range 0 to PHASES - 1 := 0;
     
     -- Accumulators
-    type accumulator_array_t is array (0 to 3)
+    type accumulator_array_t is array (0 to TAPS_PER_PHASE - 1)
         of signed(ACC_WIDTH - 1 downto 0);
-
-    signal accum : accumulator_array_t := (others => (others => '0'));
+    
+    signal accum : accumulator_array_t :=
+        (others => (others => '0'));
     
     -- MAC controller
     signal tap_index : integer range 0 to TAPS_PER_PHASE - 1 := 0;
@@ -124,19 +125,20 @@ begin
     end if;
 end process;
 
--- Four parallel multiply-accumulate units
+-- 50 parallel multiply-accumulate units
 process(clk)
 
-    variable p0, p1, p2, p3 :
-        signed(31 downto 0);
+    variable product : signed(31 downto 0);
 
-    variable total :
-        signed(ACC_WIDTH + 1 downto 0);
+    variable coeff_index : integer;
+    variable coeff_tap   : integer;
+    variable phase_index : integer;
 
-    variable scaled :
-        signed(ACC_WIDTH + 1 downto 0);
+    variable total  : signed(ACC_WIDTH + 5 downto 0);
+    variable scaled : signed(ACC_WIDTH + 5 downto 0);
 
 begin
+
     if rising_edge(clk) then
 
         if rst = '1' then
@@ -156,7 +158,7 @@ begin
 
                 if data_in_valid = '1' and
                    input_phase = PHASES - 1 then
-                   
+
                     mac_delay_line <= delay_line;
 
                     accum <= (others => (others => '0'));
@@ -167,57 +169,76 @@ begin
 
             else
 
-                -- Calculate the four products
-                p0 := mac_delay_line(4 * tap_index) *
-                      PHASE_0_COEFFICIENTS(tap_index);
+                -- Initialise final summation
+                total := (others => '0');
 
-                p1 := mac_delay_line(4 * tap_index + 1) *
-                      PHASE_1_COEFFICIENTS(tap_index);
+                -- Calculate 50 products in parallel
+                for i in 0 to TAPS_PER_PHASE - 1 loop
 
-                p2 := mac_delay_line(4 * tap_index + 2) *
-                      PHASE_2_COEFFICIENTS(tap_index);
+                    -- Determine original coefficient index
+                    coeff_index := i + tap_index * TAPS_PER_PHASE;
 
-                p3 := mac_delay_line(4 * tap_index + 3) *
-                      PHASE_3_COEFFICIENTS(tap_index);
+                    -- Determine polyphase branch and tap
+                    phase_index := coeff_index mod PHASES;
+                    coeff_tap := coeff_index / PHASES;
 
-                -- Accumulate the four products
-                mac(accum(0), mac_delay_line(4 * tap_index),
-                    PHASE_0_COEFFICIENTS(tap_index));
+                    -- Select the appropriate coefficient
+                    case phase_index is
 
-                mac(accum(1), mac_delay_line(4 * tap_index + 1),
-                    PHASE_1_COEFFICIENTS(tap_index));
+                        when 0 =>
+                            product :=
+                                mac_delay_line(coeff_index) *
+                                PHASE_0_COEFFICIENTS(coeff_tap);
 
-                mac(accum(2), mac_delay_line(4 * tap_index + 2),
-                    PHASE_2_COEFFICIENTS(tap_index));
+                        when 1 =>
+                            product :=
+                                mac_delay_line(coeff_index) *
+                                PHASE_1_COEFFICIENTS(coeff_tap);
 
-                mac(accum(3), mac_delay_line(4 * tap_index + 3),
-                    PHASE_3_COEFFICIENTS(tap_index));
+                        when 2 =>
+                            product :=
+                                mac_delay_line(coeff_index) *
+                                PHASE_2_COEFFICIENTS(coeff_tap);
 
-                if tap_index = TAPS_PER_PHASE - 1 then
+                        when 3 =>
+                            product :=
+                                mac_delay_line(coeff_index) *
+                                PHASE_3_COEFFICIENTS(coeff_tap);
 
-                    -- Include the final four products
-                    total :=
-                        resize(accum(0), total'length) +
-                        resize(accum(1), total'length) +
-                        resize(accum(2), total'length) +
-                        resize(accum(3), total'length) +
-                        resize(p0, total'length) +
-                        resize(p1, total'length) +
-                        resize(p2, total'length) +
-                        resize(p3, total'length);
+                        when others =>
+                            product := (others => '0');
+
+                    end case;
+
+                    -- Accumulate product into its MAC lane
+                    accum(i) <= accum(i) + resize(product, ACC_WIDTH);
+
+                    -- Include current product when calculating final output
+                    total := total +
+                             resize(accum(i), total'length) +
+                             resize(product, total'length);
+
+                end loop;
+
+                -- Check whether all 200 coefficients have been processed
+                if tap_index = 3 then
 
                     -- Convert Q30 to Q15
                     scaled := shift_right(total, 15);
 
                     -- Saturate to signed 16-bit output
                     if scaled > to_signed(32767, scaled'length) then
+
                         data_out <= to_signed(32767, 16);
 
                     elsif scaled < to_signed(-32768, scaled'length) then
+
                         data_out <= to_signed(-32768, 16);
 
                     else
+
                         data_out <= resize(scaled, 16);
+
                     end if;
 
                     data_out_valid <= '1';
@@ -225,12 +246,15 @@ begin
                     tap_index <= 0;
 
                 else
+
                     tap_index <= tap_index + 1;
+
                 end if;
 
             end if;
         end if;
     end if;
+
 end process;
 
 end architecture rtl;

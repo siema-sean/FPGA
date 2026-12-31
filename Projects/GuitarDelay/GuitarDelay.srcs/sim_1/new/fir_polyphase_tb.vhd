@@ -44,7 +44,7 @@ architecture Behavioral of fir_polyphase_tb is
 
 begin
 
-    MODULE_FIR_POLYPHASE : entity work.fir_polyphase(rtl)
+    UUT : entity work.fir_polyphase(rtl)
         generic map ( 
             COEFF_WIDTH => COEFF_WIDTH,
             COEFF_COUNT => COEFF_COUNT,
@@ -71,11 +71,17 @@ begin
             rst <= '0';
             
             data_in_valid <= '1';
-            data_in <= x"0001";
+            data_in <= x"7FFF";
+            wait until falling_edge(clk);
+            
+            data_in_valid <= '0';
             
             for i in 0 to COEFF_COUNT - 1 loop
+                data_in_valid <= '1';
                 wait until rising_edge(clk);
                 data_in <= x"0000";
+                
+                data_in_valid <= '0';
             end loop;
         
             wait;
