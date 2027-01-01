@@ -20,7 +20,7 @@
 -- producing one phase of filter coeffs
 
 -- Tests the step response of the filter,
--- produces DC
+-- produces DC at roughly 2,100,000 ns
 
 ----------------------------------------------------------------------------------
 

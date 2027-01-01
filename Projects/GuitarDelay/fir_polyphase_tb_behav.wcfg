@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="fir_polyphase_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="fir_coeffs" />
+            <top_module name="fir_polyphase_tb" />
+            <top_module name="glbl" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="385.089 ns"></ZoomEndTime>
+      <Cursor1Time time="102,000.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="182"></NameColumnWidth>
+      <ValueColumnWidth column_width="81"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="9" />
+   <wvobject fp_name="/fir_polyphase_tb/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/data_in" type="array">
+      <obj_property name="ElementShortName">data_in[15:0]</obj_property>
+      <obj_property name="ObjectShortName">data_in[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/data_in_valid" type="logic">
+      <obj_property name="ElementShortName">data_in_valid</obj_property>
+      <obj_property name="ObjectShortName">data_in_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/data_out" type="array">
+      <obj_property name="ElementShortName">data_out[15:0]</obj_property>
+      <obj_property name="ObjectShortName">data_out[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/data_out_valid" type="logic">
+      <obj_property name="ElementShortName">data_out_valid</obj_property>
+      <obj_property name="ObjectShortName">data_out_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/UUT/input_phase" type="other">
+      <obj_property name="ElementShortName">input_phase</obj_property>
+      <obj_property name="ObjectShortName">input_phase</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/UUT/tap_index" type="other">
+      <obj_property name="ElementShortName">tap_index</obj_property>
+      <obj_property name="ObjectShortName">tap_index</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fir_polyphase_tb/UUT/mac_active" type="logic">
+      <obj_property name="ElementShortName">mac_active</obj_property>
+      <obj_property name="ObjectShortName">mac_active</obj_property>
+   </wvobject>
+</wave_config>

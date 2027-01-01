@@ -2,3 +2,6 @@ Running: xsim.dir/fir_polyphase_tb_behav/xsimk.exe -simmode gui -wdb fir_polypha
 Design successfully loaded
 Design Loading Memory Usage: 16284 KB (Peak: 16284 KB)
 Design Loading CPU Usage: 93 ms
+Simulation completed
+Simulation Memory Usage: 17904 KB (Peak: 17904 KB)
+Simulation CPU Usage: 218 ms
